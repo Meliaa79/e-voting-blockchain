@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Voting Fakultas Teknik</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN PAGE -->
+  <section id="loginPage" class="page active login-page">
+    <div class="login-card">
+      <div class="logo">FT</div>
+      <h1>E-Voting Fakultas Teknik</h1>
+      <p>Pemilihan Ketua Senat dan DPM</p>
+
+      <div class="form-group">
+        <label>NIM / Email / Admin</label>
+        <input type="text" id="nimInput" placeholder="Contoh: 2105123456 / admin" />
+      </div>
+
+      <div class="form-group" id="nameGroup">
+        <label>Nama Mahasiswa</label>
+        <input type="text" id="nameInput" placeholder="Masukkan nama mahasiswa" />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="passwordInput" placeholder="Masukkan password" />
+      </div>
+
+      <button id="loginBtn" class="btn primary">Login</button>
+
+      <div class="divider">atau</div>
+
+      <button id="connectWalletBtn" class="btn outline">🦊 Connect MetaMask</button>
+
+      <div class="info-box">
+        Hubungkan MetaMask untuk melakukan voting dan menyimpan suara ke blockchain.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DASHBOARD PEMILIH -->
+  <section id="dashboardPage" class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="small-logo">FT</div>
+        <span>E-Voting Fakultas Teknik</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="goAdminFromVoterBtn" class="btn small ghost hidden">Admin Panel</button>
+        <div class="wallet-box">
+          <span id="walletStatus">Wallet belum terhubung</span>
+          <button id="topConnectBtn" class="btn small">Connect</button>
+        </div>
+        <button id="logoutBtn" class="btn small danger-outline">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="welcome-row">
+        <div>
+          <p>Selamat datang,</p>
+          <h2 id="studentName">Mahasiswa FT</h2>
+          <p id="studentNim">NIM -</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card status-card">
+          <h3>Status Pendaftaran</h3>
+          <div id="registrationStatus" class="status warning">🔗 Hubungkan Wallet</div>
+          <p id="registrationDesc">Hubungkan MetaMask untuk mengecek status pendaftaran.</p>
+        </div>
+
+        <div class="card status-card">
+          <h3>Status Voting</h3>
+          <div id="votingStatus" class="status warning">🕘 Belum Dicek</div>
+          <p id="votingStatusDesc">Status voting akan tampil setelah wallet terhubung.</p>
+        </div>
+      </div>
+
+      <div class="card period-card">
+        <h3>Periode Voting</h3>
+        <div class="period-content">
+          <span>20 Mei 2026 08:00 WIB</span>
+          <span>→</span>
+          <span>27 Mei 2026 23:59 WIB</span>
+          <span id="periodBadge" class="badge inactive-badge">Belum Dicek</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="startVoteBtn" class="btn primary">🚀 Mulai Voting</button>
+        <button id="viewProofBtn" class="btn outline">👁 Lihat Bukti Voting</button>
+      </div>
+
+      <div class="info-box">
+        Pastikan Anda telah terhubung dengan MetaMask sebelum melakukan voting.
+      </div>
+    </main>
+  </section>
+
+  <!-- PILIH KANDIDAT -->
+  <section id="candidatePage" class="page">
+    <header class="topbar">
+      <div class="brand">
+        <button id="backToDashboardBtn" class="icon-btn">←</button>
+        <span>E-Voting Fakultas Teknik</span>
+      </div>
+
+      <div id="candidateAvatar" class="avatar">FT</div>
+    </header>
+
+    <main class="container">
+      <h2>Pilih Kandidat</h2>
+      <p class="subtitle">Pilih kandidat Anda untuk setiap posisi.</p>
+
+      <div class="section-title">🏛 Kandidat Ketua Senat</div>
+      <div id="senatCandidates" class="candidate-grid"></div>
+
+      <div class="section-title">🏢 Kandidat DPM</div>
+      <div id="dpmCandidates" class="candidate-grid"></div>
+
+      <div id="candidateInfo" class="info-box hidden"></div>
+
+      <div class="bottom-actions">
+        <button id="backDashboardBtn2" class="btn outline">← Kembali</button>
+        <button id="goConfirmBtn" class="btn primary">Lanjutkan →</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- KONFIRMASI PILIHAN -->
+  <section id="confirmPage" class="page confirm-page">
+    <div class="confirm-card">
+      <button id="closeConfirmBtn" class="close-btn">×</button>
+
+      <div class="confirm-icon">📄</div>
+      <h2>Konfirmasi Pilihan Anda</h2>
+      <p>Pastikan pilihan Anda sudah benar. Pilihan tidak dapat diubah setelah dikirim.</p>
+
+      <div class="choice-box">
+        <h4>Ketua Senat</h4>
+        <div id="confirmSenat" class="selected-candidate"></div>
+      </div>
+
+      <div class="choice-box">
+        <h4>DPM</h4>
+        <div id="confirmDpm" class="selected-candidate"></div>
+      </div>
+
+      <div class="warning-box">
+        ⚠️ Setelah Anda mengirim suara, pilihan tidak dapat diubah dan akan dicatat di blockchain.
+      </div>
+
+      <div class="bottom-actions">
+        <button id="changeChoiceBtn" class="btn outline">Ubah Pilihan</button>
+        <button id="submitVoteBtn" class="btn success-btn">Kirim Suara 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUKTI VOTING -->
+  <section id="successPage" class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="small-logo">FT</div>
+        <span>Bukti Voting</span>
+      </div>
+    </header>
+
+    <main class="container success-container">
+      <div class="card success-card">
+        <div class="big-check">✓</div>
+        <h2>Suara berhasil dikirim ke blockchain!</h2>
+        <p>Terima kasih telah berpartisipasi dalam pemilihan.</p>
+
+        <div class="proof-table">
+          <div>
+            <span>Wallet Address</span>
+            <b id="proofWallet">-</b>
+          </div>
+          <div>
+            <span>Transaction Hash</span>
+            <b id="proofHash">-</b>
+          </div>
+          <div>
+            <span>Waktu Voting</span>
+            <b id="proofTime">-</b>
+          </div>
+          <div>
+            <span>Status</span>
+            <b class="success-text">Berhasil</b>
+          </div>
+        </div>
+
+        <div class="info-box success-info">
+          Suara Anda telah dicatat secara permanen dan transparan di blockchain.
+        </div>
+
+        <div class="bottom-actions">
+          <button id="copyHashBtn" class="btn outline">Salin Hash</button>
+          <button id="backHomeBtn" class="btn primary">Kembali ke Dashboard</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- DASHBOARD ADMIN -->
+  <section id="adminPage" class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="small-logo">FT</div>
+        <span>Admin Panel E-Voting Fakultas Teknik</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="goVoterFromAdminBtn" class="btn small ghost">Dashboard Voter</button>
+        <div class="wallet-box">
+          <span id="adminWalletStatus">Wallet belum terhubung</span>
+          <button id="adminConnectBtn" class="btn small">Connect</button>
+        </div>
+        <button id="adminLogoutBtn" class="btn small danger-outline">Logout</button>
+      </div>
+    </header>
+
+    <main class="container admin-container">
+      <div class="welcome-row admin-welcome">
+        <div>
+          <p>Selamat datang,</p>
+          <h2 id="adminName">Admin Panitia</h2>
+          <p>Kelola pemilihan Ketua Senat dan DPM Fakultas Teknik</p>
+        </div>
+        <span id="adminAccessBadge" class="badge inactive-badge">Admin belum diverifikasi</span>
+      </div>
+
+      <div class="grid four admin-stats">
+        <div class="card stat-card">
+          <span>👥</span>
+          <h3 id="adminTotalVoter">-</h3>
+          <p>Total Pemilih</p>
+        </div>
+        <div class="card stat-card">
+          <span>🗳</span>
+          <h3 id="adminTotalVotes">-</h3>
+          <p>Total Suara</p>
+        </div>
+        <div class="card stat-card">
+          <span>🏛</span>
+          <h3 id="adminSenatCount">-</h3>
+          <p>Kandidat Senat</p>
+        </div>
+        <div class="card stat-card">
+          <span>🏢</span>
+          <h3 id="adminDpmCount">-</h3>
+          <p>Kandidat DPM</p>
+        </div>
+      </div>
+
+      <div class="grid two admin-grid">
+        <div class="card">
+          <h3>Kelola Periode Voting</h3>
+          <p class="muted">Buka atau tutup sesi voting melalui smart contract.</p>
+          <div class="period-content admin-period-row">
+            <span>Status:</span>
+            <span id="adminVotingBadge" class="badge inactive-badge">Belum Dicek</span>
+          </div>
+          <div class="bottom-actions">
+            <button id="openVotingBtn" class="btn primary">🚀 Buka Voting</button>
+            <button id="closeVotingAdminBtn" class="btn outline">⛔ Tutup Voting</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Daftarkan Pemilih</h3>
+          <p class="muted">Masukkan wallet address mahasiswa yang memiliki hak suara.</p>
+          <div class="form-group">
+            <label>Wallet Address Pemilih</label>
+            <input type="text" id="voterWalletInput" placeholder="0x..." />
+          </div>
+          <button id="registerVoterBtn" class="btn primary">Daftarkan Voter</button>
+        </div>
+      </div>
+
+      <div class="grid two admin-grid">
+        <div class="card">
+          <h3>Tambah Kandidat</h3>
+          <p class="muted">Tambahkan kandidat Ketua Senat atau DPM.</p>
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="candidateTypeInput">
+              <option value="senat">Ketua Senat</option>
+              <option value="dpm">DPM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nama Kandidat</label>
+            <input type="text" id="candidateNameInput" placeholder="Nama kandidat" />
+          </div>
+          <div class="form-group">
+            <label>Visi</label>
+            <textarea id="candidateVisionInput" placeholder="Visi kandidat"></textarea>
+          </div>
+          <button id="addCandidateBtn" class="btn primary">+ Tambah Kandidat</button>
+        </div>
+
+        <div class="card">
+          <h3>Rekapitulasi Suara</h3>
+          <p class="muted">Ringkasan hasil sementara berdasarkan data dari smart contract.</p>
+          <div id="adminCandidateList" class="admin-candidate-list">
+            <div class="empty-state">Hubungkan wallet untuk memuat data kandidat.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        Catatan: tombol admin akan berjalan jika nama fungsi pada smart contract sesuai dengan ABI di file <b>script.js</b>. Jika fungsi pada Solidity berbeda, samakan nama fungsinya terlebih dahulu.
+      </div>
+    </main>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
